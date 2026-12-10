@@ -1,1 +1,29 @@
+/* نوار بالای صفحه - چسبیده به بالا */
+.top-bar {
+    position: sticky;      /* با اسکرول پایین، بالا می‌ماند */
+    top: 0;                /* دقیقاً چسبیده به لبه بالا */
+    z-index: 1000;         /* روی بقیه محتوا قرار می‌گیرد */
+    background: #fff;      /* پس‌زمینه سفید (اگر عکس شفاف بود) */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* سایه ظریف */
+    padding: 8px 16px;     /* فاصله داخلی */
+}
 
+/* لینک دور عکس */
+.banner-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* خود عکس */
+.banner-img {
+    width: 400px;          /* عرض ۴۰۰ پیکسل */
+    height: 250px;         /* ارتفاع ۲۵۰ پیکسل */
+    object-fit: cover;     /* عکس بدون کشیدگی، برش مناسب */
+    display: block;
+    border-radius: 8px;    /* گوشه‌های گرد (اختیاری) */
+    transition: opacity 0.2s;
+}
+
+.banner-img:hover {
+    opacity: 0.9;          /* افکت هاور */
+}
