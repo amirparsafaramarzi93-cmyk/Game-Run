@@ -39,20 +39,30 @@
         </div>
     </div>
 
-    <script>
+     <script>
         document.getElementById('loginForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            let user = document.getElementById('username').value;
-            let pass = document.getElementById('password').value;
+            
+            // گرفتن مقادیر و پاک کردن فاصله‌های اضافی (trim)
+            let user = document.getElementById('username').value.trim();
+            let pass = document.getElementById('password').value.trim();
+
+            // گرفتن لیست کاربران از حافظه
             let users = JSON.parse(localStorage.getItem('gameRunUsers')) || [];
 
+            // پیدا کردن کاربری که هم یوزرنیم و هم پسوردش دقیقا با ورودی یکی باشه
             let validUser = users.find(u => u.username === user && u.password === pass);
 
             if (validUser) {
-                localStorage.setItem('loggedInUser', user); // ذخیره نام کاربر
+                // اگر پیدا شد، لاگینش میکنیم
+                localStorage.setItem('loggedInUser', validUser.username);
                 alert('ورود با موفقیت انجام شد!');
-                window.location.href = 'index.html'; // 👈 برگشت به صفحه اصلی
+                window.location.href = 'index.html'; // برگشت به خانه
             } else {
+                // برای اینکه بفهمیم چرا ارور میده، لیست کاربران رو توی کنسول نشون میدیم
+                console.log("کاربران ذخیره شده:", users);
+                console.log("ورودی شما:", { user: user, pass: pass });
+                
                 alert('نام کاربری یا رمز عبور اشتباه است!');
             }
         });
