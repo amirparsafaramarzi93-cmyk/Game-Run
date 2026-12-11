@@ -7,68 +7,49 @@
     <link rel="icon" type="image/x-icon" href="imeg/favicon.ico">
     
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
-        
+        /* صفر کردن فاصله‌های پیش‌فرض */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* نوار بالایی (هدر) */
         .top-banner {
-            position: sticky; top: 0; width: 100%; height: 100px; background: #fff;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 9999;
-            display: flex; align-items: center; justify-content: flex-start;
-            padding: 0 30px; overflow: hidden;
+            position: sticky;       
+            top: 0;                 
+            width: 100%;            
+            height: 100px;          
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start; 
+            padding-right: 20px;    
+            overflow: hidden;       
         }
-        .logo-img { height: 100%; max-width: 250px; object-fit: cover; display: block; }
-        
-        .login-btn {
-            background-color: #000; color: #fff; text-decoration: none;
-            padding: 12px 24px; border-radius: 8px; font-size: 15px; font-weight: bold;
-            margin-left: auto; transition: 0.3s;
+
+        /* عکس لوگو */
+        .logo-img {
+            height: 100%;           
+            max-width: 250px;       
+            object-fit: cover;      
+            object-position: center;
+            display: block;
         }
-        .login-btn:hover { background-color: #333; }
     </style>
 </head>
 <body>
 
+    <!-- بنر بالایی -->
     <header class="top-banner">
         <a href="index.html">
             <img src="imeg/logo.jpg" alt="لوگوی سایت" class="logo-img">
         </a>
-        
-        <!-- دکمه ورود (با آیدی مشخص شده تا بتونیم با جاوااسکریپت تغییرش بدیم) -->
-        <a href="login.html" class="login-btn" id="headerLoginBtn">ورود به حساب کاربری</a>
     </header>
 
-    <!-- اسکریپت برای تغییر دکمه بعد از ورود -->
-    <script>
-        let loggedInUser = localStorage.getItem('loggedInUser');
-        if (loggedInUser) {
-            let btn = document.getElementById('headerLoginBtn');
-            btn.textContent = 'ورود به پنل کاربری';
-            btn.href = 'panel.html'; // این صفحه رو بعداً می‌سازیم
-        }
-    </script>
-
-    <script>
-    // --- تنظیمات حساب مدیر ---
-    // به جای YOUR_USERNAME اسم کاربری مدیر و به جای YOUR_PASSWORD رمزش رو بذار
-    const adminUsername = "amir_340"; 
-    const adminPassword = "amir300";
-    
-    // گرفتن لیست کاربران
-    let users = JSON.parse(localStorage.getItem('gameRunUsers')) || [];
-    
-    // چک میکنیم آیا کاربری با این اسم وجود داره یا نه
-    let adminExists = users.find(u => u.username === adminUsername);
-    
-    // اگر وجود نداشت، اون رو به عنوان مدیر اضافه میکنیم
-    if (!adminExists) {
-        users.push({ 
-            username: amir_340, 
-            password: amir300, 
-            role: "admin" // 👈 این مشخص میکنه که این شخص مدیره!
-        });
-        localStorage.setItem('gameRunUsers', JSON.stringify(users));
-        console.log("حساب مدیر با موفقیت ساخته شد.");
-    }
-</script>
+    <!-- اینجا خالیه! هر وقت خواستی محتوای اصلی سایتت رو این پایین اضافه کن -->
 
 </body>
 </html>
