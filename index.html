@@ -46,5 +46,29 @@
         }
     </script>
 
+    <script>
+    // --- تنظیمات حساب مدیر ---
+    // به جای YOUR_USERNAME اسم کاربری مدیر و به جای YOUR_PASSWORD رمزش رو بذار
+    const adminUsername = "YOUR_USERNAME"; 
+    const adminPassword = "YOUR_PASSWORD";
+    
+    // گرفتن لیست کاربران
+    let users = JSON.parse(localStorage.getItem('gameRunUsers')) || [];
+    
+    // چک میکنیم آیا کاربری با این اسم وجود داره یا نه
+    let adminExists = users.find(u => u.username === adminUsername);
+    
+    // اگر وجود نداشت، اون رو به عنوان مدیر اضافه میکنیم
+    if (!adminExists) {
+        users.push({ 
+            username: amir_340, 
+            password: amir300, 
+            role: "admin" // 👈 این مشخص میکنه که این شخص مدیره!
+        });
+        localStorage.setItem('gameRunUsers', JSON.stringify(users));
+        console.log("حساب مدیر با موفقیت ساخته شد.");
+    }
+</script>
+
 </body>
 </html>
